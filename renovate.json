@@ -1,0 +1,31 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "docker:pinDigests"],
+  "timezone": "America/Chicago",
+  "schedule": ["* 0-5 * * *"],
+  "packageRules": [
+    {
+      "description": "Rebuild on new Ubuntu base image builds, which carry security fixes.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ubuntu"],
+      "matchUpdateTypes": ["digest", "pinDigest"],
+      "automerge": true
+    },
+    {
+      "description": "A new Ubuntu release, base image or runner, waits for approval on the dashboard.",
+      "matchPackageNames": ["ubuntu"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "mise in the image: CI builds and tests the image before merging.",
+      "matchPackageNames": ["ghcr.io/jdx/mise"],
+      "automerge": true
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true
+    }
+  ]
+}
