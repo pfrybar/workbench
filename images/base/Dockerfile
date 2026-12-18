@@ -40,7 +40,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/* \
  && locale-gen en_US.UTF-8
 
-COPY --from=ghcr.io/jdx/mise:2026.12.10@sha256:0749d41c00102a3ae7030fd96789974dab72838b69d013541c651a77b38045ed \
+COPY --from=ghcr.io/jdx/mise:2026.12.11@sha256:53d2c010d0adade3ffe053b1260c06e2718b151a8a36aacf3c1c85d46210d515 \
     /usr/local/bin/mise /usr/local/bin/mise
 
 # zsh completion for mise, where zsh looks first, as Homebrew's mise has. It
